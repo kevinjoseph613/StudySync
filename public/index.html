@@ -3,58 +3,525 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StudySync</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <h1>StudySync</h1>
-    <h2>Create an Account</h2>
-    <p>Join StudySync to find or provide peer tutoring.</p>
+    <!-- WELCOME SCREEN -->
+    <section id="welcomeScreen">
 
-    <form id="registrationForm">
-        <label for="name">Full Name</label>
-        <input type="text" id="name" name="name" required>
+        <h1>StudySync</h1>
+        <h2>Peer Tutoring Matcher</h2>
 
-        <label for="email">Email Address</label>
-        <input type="email" id="email" name="email" required>
+        <p>Connect with fellow students, share knowledge, and get help with the subjects you need.</p>
 
-        <label for="password">Password</label>
-        <input
-            type="password"
-            id="password"
-            name="password"
-            minlength="8"
-            required
-        >
+        <button type="button" onclick="showScreen('authScreen')">
+            Login / Register
+        </button>
 
-        <label for="role">I want to join as a:</label>
-        <select id="role" name="role" required>
-            <option value="student">Student</option>
-            <option value="tutor">Tutor</option>
-        </select>
+        <hr>
 
-        <button type="submit">Create Account</button>
-    </form>
+        <h3>Explore StudySync</h3>
+        <p>Preview the dashboards while we build the application.</p>
 
-    <p id="registrationMessage"></p>
-    <h2>Find a Tutor</h2>
+        <button type="button" onclick="showScreen('studentDashboard')">
+            Preview Student Dashboard
+        </button>
 
-    <p>Search for students who can help you with a subject.</p>
+        <button type="button" onclick="showScreen('tutorDashboard')">
+            Preview Tutor Dashboard
+        </button>
 
-    <input
-        type="text"
-        id="subjectSearch"
-        placeholder="Search by subject..."
-    >
+    </section>
 
-    <button onclick="searchTutors()">Search</button>
 
-    <h3>Available Tutors</h3>
+    <!-- LOGIN / REGISTRATION SCREEN -->
+    <section id="authScreen" hidden>
 
-    <div id="tutorList">
+        <h1>StudySync</h1>
+        <h2>Account Access</h2>
+
+        <button type="button" onclick="showScreen('welcomeScreen')">
+            Back to Welcome
+        </button>
+
+        <hr>
+
+        <!-- REGISTRATION -->
+        <h2>Create an Account</h2>
+
+        <p>Join StudySync to find or provide peer tutoring.</p>
+
+        <form id="registrationForm">
+
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                minlength="8"
+                required
+            >
+
+            <label for="role">I want to join as a:</label>
+
+            <select id="role" name="role" required>
+                <option value="student">Student</option>
+                <option value="tutor">Tutor</option>
+            </select>
+
+            <button type="submit">Create Account</button>
+
+        </form>
+
+        <p id="registrationMessage"></p>
+
+        <hr>
+
+        <!-- LOGIN -->
+        <h2>Login</h2>
+
+        <p>Already have an account? Log in here.</p>
+
+        <form id="loginForm">
+
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" name="email" required>
+
+            <label for="loginPassword">Password</label>
+            <input
+                type="password"
+                id="loginPassword"
+                name="password"
+                required
+            >
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p id="loginMessage"></p>
+
+    </section>
+
+
+    <!-- STUDENT DASHBOARD -->
+    <section id="studentDashboard" hidden>
+
+        <h1>StudySync</h1>
+        <h2>Student Dashboard</h2>
+
+        <p>Welcome to your student dashboard. What would you like to do?</p>
+
+<div id="studentHomeSection">
+
+    <button type="button" onclick="showDashboardSection('studentDashboard', 'findTutorsSection')">
+        Find Tutors
+    </button>
+
+    <button type="button" onclick="showDashboardSection('studentDashboard', 'requestSessionSection')">
+        Request a Session
+    </button>
+
+    <button type="button" onclick="showDashboardSection('studentDashboard', 'mySessionsSection')">
+        My Sessions
+    </button>
+
+</div>
+
+<button type="button" onclick="showScreen('welcomeScreen')">
+    Logout
+</button>
+
+<hr>
+
+        <!-- FIND TUTORS -->
+        <section id="findTutorsSection" hidden>
+
+            <h2>Find a Tutor</h2>
+
+            <p>Search for students who can help you with a subject.</p>
+
+            <input
+                type="text"
+                id="subjectSearch"
+                placeholder="Search by subject..."
+            >
+
+            <button type="button" onclick="searchTutors()">Search</button>
+
+            <h3>Available Tutors</h3>
+
+            <div id="tutorList"></div>
+            <button type="button" onclick="showDashboardSection('studentDashboard', null)">
+    Back to Dashboard
+</button>
+
+        </section>
+
+        <hr>
+
+        <!-- REQUEST SESSION -->
+        <section id="requestSessionSection" hidden>
+
+            <h2>Request a Tutoring Session</h2>
+
+            <p>Fill out the form below to request help from a tutor.</p>
+
+            <form id="sessionRequestForm">
+
+                <label for="requestTutorName">Tutor Name</label>
+                <input
+                    type="text"
+                    id="requestTutorName"
+                    name="tutorName"
+                    placeholder="Enter tutor's name"
+                    required
+                >
+
+                <label for="requestSubject">Subject</label>
+                <input
+                    type="text"
+                    id="requestSubject"
+                    name="subject"
+                    placeholder="Example: Java Programming"
+                    required
+                >
+
+                <label for="requestDate">Preferred Date</label>
+                <input
+                    type="date"
+                    id="requestDate"
+                    name="date"
+                    required
+                >
+
+                <label for="requestTime">Preferred Time</label>
+                <input
+                    type="time"
+                    id="requestTime"
+                    name="time"
+                    required
+                >
+
+                <label for="requestMessage">Message to Tutor</label>
+                <textarea
+                    id="requestMessage"
+                    name="message"
+                    rows="4"
+                    placeholder="Describe what you need help with..."
+                ></textarea>
+
+                <button type="submit">Send Session Request</button>
+
+            </form>
+
+            <p id="sessionRequestMessage"></p>
+<button type="button" onclick="showDashboardSection('studentDashboard', null)">
+    Back to Dashboard
+</button>
+        </section>
+
+        <hr>
+
+        <!-- MY SESSIONS -->
+        <section id="mySessionsSection" hidden>
+
+            <h2>My Sessions</h2>
+
+            <p>View and keep track of your tutoring sessions.</p>
+
+           
+<div id="mySessions">
+
+    <!-- SAMPLE SESSION 1 -->
+    <div class="sessionCard">
+        <h3>Java Programming</h3>
+        <p><strong>Tutor:</strong> Alex</p>
+        <p><strong>Date:</strong> December 2, 2026</p>
+        <p><strong>Time:</strong> 2:00 PM</p>
+        <p><strong>Status:</strong>
+            <span class="sessionStatus pending">Pending</span>
+        </p>
     </div>
 
+    <!-- SAMPLE SESSION 2 -->
+    <div class="sessionCard">
+        <h3>Mathematics</h3>
+        <p><strong>Tutor:</strong> Jordan</p>
+        <p><strong>Date:</strong> December 4, 2026</p>
+        <p><strong>Time:</strong> 11:00 AM</p>
+        <p><strong>Status:</strong>
+            <span class="sessionStatus accepted">Accepted</span>
+        </p>
+    </div>
+
+</div>
+
+<button type="button" onclick="showDashboardSection('studentDashboard', null)">
+    Back to Dashboard
+</button>
+        </section>
+
+    </section>
+
+   <!-- TUTOR DASHBOARD -->
+<section id="tutorDashboard" hidden>
+
+    <h1>StudySync</h1>
+    <h2>Tutor Dashboard</h2>
+<p>Welcome to your tutor dashboard. What would you like to manage?</p>
+
+<div id="tutorHomeSection">
+
+    <button type="button" onclick="showDashboardSection('tutorDashboard', 'tutorProfileSection')">
+        My Profile
+    </button>
+
+    <button type="button" onclick="showDashboardSection('tutorDashboard', 'tutorAvailabilitySection')">
+        Manage Availability
+    </button>
+
+    <button type="button" onclick="showDashboardSection('tutorDashboard', 'incomingRequestsSection')">
+        Incoming Requests
+    </button>
+
+    <button type="button" onclick="showDashboardSection('tutorDashboard', 'tutorSessionsSection')">
+        My Tutoring Sessions
+    </button>
+
+</div>
+
+<button type="button" onclick="showScreen('welcomeScreen')">
+    Logout
+</button>
+
+        <!-- TUTOR PROFILE -->
+        <section id="tutorProfileSection" hidden>
+
+            <h2>My Tutor Profile</h2>
+
+            <p>Set up your profile so students can learn more about you.</p>
+
+            <form id="tutorProfileForm">
+
+                <label for="tutorBio">Biography</label>
+
+                <textarea
+                    id="tutorBio"
+                    name="bio"
+                    rows="4"
+                    placeholder="Tell students about yourself, your experience, and how you can help..."
+                ></textarea>
+
+                <label for="tutorSubjects">Subjects You Teach</label>
+
+                <input
+                    type="text"
+                    id="tutorSubjects"
+                    name="subjects"
+                    placeholder="Example: Java, Calculus, Physics"
+                >
+
+                <label for="tutorExperience">Experience</label>
+
+                <input
+                    type="text"
+                    id="tutorExperience"
+                    name="experience"
+                    placeholder="Example: 2 years of tutoring experience"
+                >
+
+                <button type="submit">Save Profile</button>
+
+            </form>
+
+            <p id="tutorProfileMessage"></p>
+<button type="button" onclick="showDashboardSection('tutorDashboard', null)">
+    Back to Dashboard
+</button>
+        </section>
+
+        <hr>
+
+        <!-- AVAILABILITY -->
+        <section id="tutorAvailabilitySection" hidden>
+
+            <h2>Tutor Availability</h2>
+
+            <p>Select the days and times you're available for sessions.</p>
+
+            <form id="availabilityForm">
+
+                <h3>Available Days</h3>
+
+                <label>
+                    <input type="checkbox" name="days" value="Monday">
+                    Monday
+                </label>
+
+                <label>
+                    <input type="checkbox" name="days" value="Tuesday">
+                    Tuesday
+                </label>
+
+                <label>
+                    <input type="checkbox" name="days" value="Wednesday">
+                    Wednesday
+                </label>
+
+                <label>
+                    <input type="checkbox" name="days" value="Thursday">
+                    Thursday
+                </label>
+
+                <label>
+                    <input type="checkbox" name="days" value="Friday">
+                    Friday
+                </label>
+
+                <label>
+                    <input type="checkbox" name="days" value="Saturday">
+                    Saturday
+                </label>
+
+                <label>
+                    <input type="checkbox" name="days" value="Sunday">
+                    Sunday
+                </label>
+
+                <h3>Available Hours</h3>
+
+                <label for="availabilityStart">Start Time</label>
+                <input type="time" id="availabilityStart" required>
+
+                <label for="availabilityEnd">End Time</label>
+                <input type="time" id="availabilityEnd" required>
+
+                <button type="submit">Save Availability</button>
+
+            </form>
+
+            <p id="availabilityMessage"></p>
+<button type="button" onclick="showDashboardSection('tutorDashboard', null)">
+    Back to Dashboard
+</button>
+        </section>
+
+        <hr>
+
+        <!-- INCOMING REQUESTS -->
+        <section id="incomingRequestsSection" hidden>
+
+            <h2>Incoming Session Requests</h2>
+
+            <p>Review requests from students and accept or decline them.</p>
+
+            
+<div id="incomingRequests">
+
+    <!-- SAMPLE REQUEST 1 -->
+    <div class="requestCard">
+        <h3>Java Programming</h3>
+        <p><strong>Student:</strong> Chris Miller</p>
+        <p><strong>Date:</strong> December 2, 2026</p>
+        <p><strong>Time:</strong> 2:00 PM</p>
+        <p><strong>Message:</strong> I need help understanding Java classes and objects.</p>
+
+        <span class="sessionStatus pending">Pending</span>
+
+        <div>
+            <button type="button" class="acceptButton">Accept</button>
+            <button type="button" class="declineButton">Decline</button>
+        </div>
+    </div>
+
+    <!-- SAMPLE REQUEST 2 -->
+    <div class="requestCard">
+        <h3>Mathematics</h3>
+        <p><strong>Student:</strong> Jamie Wilson</p>
+        <p><strong>Date:</strong> December 4, 2026</p>
+        <p><strong>Time:</strong> 11:00 AM</p>
+        <p><strong>Message:</strong> I need help preparing for my calculus exam.</p>
+
+        <span class="sessionStatus pending">Pending</span>
+
+        <div>
+            <button type="button" class="acceptButton">Accept</button>
+            <button type="button" class="declineButton">Decline</button>
+        </div>
+    </div>
+
+</div>
+
+<button type="button" onclick="showDashboardSection('tutorDashboard', null)">
+    Back to Dashboard
+</button>
+
+
+        </section>
+
+        <hr>
+
+        <!-- TUTOR SESSIONS -->
+        <section id="tutorSessionsSection" hidden>
+
+            <h2>My Tutoring Sessions</h2>
+
+            <p>View accepted sessions and mark them completed when finished.</p>
+
+           
+<div id="tutorSessions">
+
+    <!-- SAMPLE TUTORING SESSION -->
+    <div class="sessionCard">
+        <h3>Java Programming</h3>
+        <p><strong>Student:</strong> Chris Miller</p>
+        <p><strong>Date:</strong> December 2, 2026</p>
+        <p><strong>Time:</strong> 2:00 PM</p>
+
+        <p><strong>Status:</strong>
+            <span class="sessionStatus accepted">Accepted</span>
+        </p>
+
+        <button type="button" class="acceptButton">
+            Mark as Completed
+        </button>
+    </div>
+
+    <div class="sessionCard">
+        <h3>Mathematics</h3>
+        <p><strong>Student:</strong> Jamie Wilson</p>
+        <p><strong>Date:</strong> December 4, 2026</p>
+        <p><strong>Time:</strong> 11:00 AM</p>
+
+        <p><strong>Status:</strong>
+            <span class="sessionStatus accepted">Accepted</span>
+        </p>
+
+        <button type="button" class="acceptButton">
+            Mark as Completed
+        </button>
+    </div>
+
+</div>
+
+<button type="button" onclick="showDashboardSection('tutorDashboard', null)">
+    Back to Dashboard
+</button>
+
+        </section>
+
+    </section>
     <script src="script.js"></script>
+
 </body>
 </html>

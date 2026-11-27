@@ -61,6 +61,40 @@ app.post("/api/register", async (req, res) => {
         });
     }
 });
+app.post("/api/login", async (req, res) => {
+    const { email, password } = req.body;
+
+    if (!email || !password) {
+        return res.status(400).json({
+            error: "Email and password are required."
+        });
+    }
+
+    try {
+        const user = db.prepare(`
+            SELECT * FROM users WHERE email = ?
+        `).get(email.trim().toLowerCase());
+
+        if (!user || !(await bcrypt.compare(password, user.password))) {
+            return res.status(401).json({
+                error: "Invalid email or password."
+            });
+        }
+
+        res.json({
+            message: "Login successful.",
+            role: user.role,
+            userId: user.id
+        });
+
+    } catch (error) {
+        console.error("Login error:", error);
+
+        res.status(500).json({
+            error: "Unable to log in."
+        });
+    }
+});
 app.use(express.static(path.join(__dirname, "public")));
 
 

@@ -1,49 +1,228 @@
 
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f6fb;
-    margin: 0;
-    padding: 30px;
-    color: #222;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f3f6fb;
+    color: #243247;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    line-height: 1.6;
 }
 
 h1 {
-    color: #1247b3;
     text-align: center;
+    color: #2457a7;
+    font-size: 36px;
+    margin-bottom: 10px;
 }
 
 h2 {
-    text-align: center;
+    color: #2457a7;
+    margin-top: 35px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #dce6f5;
 }
 
-input {
-    padding: 10px;
-    width: 250px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
+h3 {
+    color: #344b68;
+}
+
+p {
+    color: #566579;
+}
+
+form {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin: 20px 0;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    color: #344b68;
+}
+
+input:not([type="checkbox"]),
+select,
+textarea {
+    display: block;
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccd5e1;
+    border-radius: 7px;
+    margin-bottom: 12px;
+    font-size: 15px;
+    background-color: #fff;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #4380d9;
+    box-shadow: 0 0 0 3px rgba(67, 128, 217, 0.12);
+}
+
+textarea {
+    resize: vertical;
 }
 
 button {
-    padding: 10px 16px;
-    background-color: #3157a4;
+    background-color: #2d65b3;
     color: white;
     border: none;
-    border-radius: 6px;
+    border-radius: 7px;
+    padding: 11px 18px;
+    margin-top: 10px;
+    font-size: 15px;
+    font-weight: bold;
     cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
 }
 
 button:hover {
-    background-color: #24427f;
+    background-color: #1e4d91;
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+#subjectSearch {
+    max-width: 500px;
 }
 
 #tutorList {
-    margin-top: 25px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+    margin-top: 20px;
 }
 
-.tutor {
+.sessionCard,
+.requestCard {
     background-color: white;
-    padding: 18px;
-    margin: 15px 0;
-    border-radius: 8px;
-    border: 1px solid #ddd;
+    border: 1px solid #e0e7f0;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 18px 0;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.sessionCard h3,
+.requestCard h3 {
+    margin-top: 0;
+}
+
+.sessionCard p,
+.requestCard p {
+    margin: 8px 0;
+}
+
+.sessionStatus {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.pending {
+    background-color: #fff1cc;
+    color: #8a6200;
+}
+
+.accepted {
+    background-color: #d9f4e3;
+    color: #217342;
+}
+
+.declined {
+    background-color: #fde1e1;
+    color: #a12d2d;
+}
+
+.completed {
+    background-color: #e3eafa;
+    color: #365a9a;
+}
+
+.acceptButton {
+    background-color: #28834b;
+}
+
+.acceptButton:hover {
+    background-color: #1e673a;
+}
+
+.declineButton {
+    background-color: #c44949;
+}
+
+.declineButton:hover {
+    background-color: #a33333;
+}
+
+#availabilityForm input[type="checkbox"] {
+    display: inline-block;
+    width: auto;
+    margin-right: 8px;
+}
+
+#availabilityForm label {
+    display: inline-flex;
+    align-items: center;
+    margin: 8px 14px 8px 0;
+    font-weight: normal;
+}
+
+#registrationMessage,
+#loginMessage,
+#availabilityMessage,
+#tutorProfileMessage,
+#sessionRequestMessage {
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #dce3ec;
+    margin: 35px 0;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    form {
+        padding: 18px;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .sessionCard,
+    .requestCard {
+        padding: 16px;
+    }
+}
+[hidden] {
+    display: none !important;
 }
