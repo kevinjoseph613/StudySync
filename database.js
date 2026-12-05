@@ -1,4 +1,3 @@
-
 const Database = require("better-sqlite3");
 const path = require("path");
 
@@ -6,7 +5,6 @@ const db = new Database(
     path.join(__dirname, "studysync.db")
 );
 
-// Enable foreign key relationships
 db.pragma("foreign_keys = ON");
 
 db.exec(`
@@ -16,12 +14,6 @@ db.exec(`
         email TEXT NOT NULL UNIQUE,
         password TEXT NOT NULL,
         role TEXT NOT NULL CHECK (role IN ('student', 'tutor'))
-    );
-
-    CREATE TABLE IF NOT EXISTS tutors (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        name TEXT NOT NULL,
-        subject TEXT NOT NULL
     );
 
     CREATE TABLE IF NOT EXISTS tutor_profiles (
@@ -57,16 +49,6 @@ db.exec(`
         FOREIGN KEY (tutor_id) REFERENCES users(id)
     );
 `);
-
-// Temporary sample tutors for search testing
-const insertTutor = db.prepare(`
-    INSERT OR IGNORE INTO tutors (id, name, subject)
-    VALUES (?, ?, ?)
-`);
-
-insertTutor.run(1, "Alex", "Java");
-insertTutor.run(2, "Jordan", "Mathematics");
-insertTutor.run(3, "Taylor", "Science");
 
 console.log("StudySync database is ready");
 

@@ -12,6 +12,7 @@ app.use(session({
     resave: false,
     saveUninitialized: false
 }));
+
 app.post("/api/register", async (req, res) => {
     const { name, email, password, role } = req.body;
 
@@ -105,13 +106,12 @@ app.post("/api/login", async (req, res) => {
 });
 app.use(express.static(path.join(__dirname, "public")));
 
-
-
 app.get("/api/tutors", (req, res) => {
     const subject = String(req.query.subject || "").trim();
 
     const tutors = db.prepare(`
-        SELECT u.id, u.name, p.subjects AS subject
+        SELECT u.id, u.name, p.subjects AS subject,
+        p.biography, p.experience
         FROM users u
         JOIN tutor_profiles p ON u.id = p.user_id
         WHERE u.role = 'tutor'
@@ -122,13 +122,11 @@ app.get("/api/tutors", (req, res) => {
     res.json(tutors);
 });
 
-
 const daysOfWeek = [
     "Sunday", "Monday", "Tuesday", "Wednesday",
     "Thursday", "Friday", "Saturday"
 ];
 
-// Get the logged-in student or tutor
 function currentUser(req, res, role) {
     const user = req.session.userId && db.prepare(
         "SELECT id, name, role FROM users WHERE id = ?"
@@ -147,7 +145,6 @@ function currentUser(req, res, role) {
     return user;
 }
 
-// Each tutoring session lasts one hour
 function validTime(time) {
     return typeof time === "string" &&
         /^([01]\d|2[0-3]):[0-5]\d$/.test(time);
@@ -165,7 +162,6 @@ function oneHourLater(time) {
         ":" + String(minutes % 60).padStart(2, "0");
 }
 
-// Get a tutor's profile
 app.get("/api/tutor-profile/:id", (req, res) => {
     const profile = db.prepare(`
         SELECT p.*, u.name
@@ -183,7 +179,6 @@ app.get("/api/tutor-profile/:id", (req, res) => {
     res.json(profile);
 });
 
-// Create or update your tutor profile
 app.put("/api/tutor-profile", (req, res) => {
     const user = currentUser(req, res, "tutor");
     if (!user) return;
@@ -213,7 +208,6 @@ app.put("/api/tutor-profile", (req, res) => {
     res.json({ message: "Profile saved." });
 });
 
-// View tutor availability
 app.get("/api/availability/:tutorId", (req, res) => {
     const slots = db.prepare(`
         SELECT * FROM availability
@@ -224,7 +218,6 @@ app.get("/api/availability/:tutorId", (req, res) => {
     res.json(slots);
 });
 
-// Add available days and times
 app.post("/api/availability", (req, res) => {
     const user = currentUser(req, res, "tutor");
     if (!user) return;
@@ -260,7 +253,6 @@ app.post("/api/availability", (req, res) => {
     });
 });
 
-// Update an existing available time
 app.put("/api/availability/:id", (req, res) => {
     const user = currentUser(req, res, "tutor");
     if (!user) return;
@@ -293,7 +285,27 @@ app.put("/api/availability/:id", (req, res) => {
     res.json({ message: "Availability updated." });
 });
 
-// Student requests a tutoring session
+app.delete("/api/availability/:id", (req, res) => {
+
+    const user = currentUser(req, res, "tutor");
+    if (!user) return;
+
+    const result = db.prepare(`
+        DELETE FROM availability
+        WHERE id = ? AND tutor_id = ?
+    `).run(req.params.id, user.id);
+
+    if (!result.changes) {
+        return res.status(404).json({
+            error: "Availability slot not found."
+        });
+    }
+
+    res.json({
+        message: "Availability deleted."
+    });
+});
+
 app.post("/api/session-requests", (req, res) => {
     const user = currentUser(req, res, "student");
     if (!user) return;
@@ -318,7 +330,6 @@ app.post("/api/session-requests", (req, res) => {
         });
     }
 
-    // Check that the tutor teaches this subject
     const profile = db.prepare(`
         SELECT subjects FROM tutor_profiles
         WHERE user_id = ?
@@ -332,7 +343,6 @@ app.post("/api/session-requests", (req, res) => {
         });
     }
 
-    // Check the tutor's available days and times
     const day = daysOfWeek[dateObj.getUTCDay()];
 
     const available = db.prepare(`
@@ -349,7 +359,6 @@ app.post("/api/session-requests", (req, res) => {
         });
     }
 
-    // Check for an existing accepted session
     const booked = db.prepare(`
         SELECT id FROM session_requests
         WHERE tutor_id = ?
@@ -381,7 +390,6 @@ app.post("/api/session-requests", (req, res) => {
     });
 });
 
-// View incoming or outgoing requests
 app.get("/api/session-requests", (req, res) => {
     const user = currentUser(req, res);
     if (!user) return;
@@ -404,7 +412,6 @@ app.get("/api/session-requests", (req, res) => {
     res.json(requests);
 });
 
-// Accept, decline, or complete a session
 app.patch("/api/session-requests/:id", (req, res) => {
     const user = currentUser(req, res, "tutor");
     if (!user) return;
@@ -433,7 +440,6 @@ app.patch("/api/session-requests/:id", (req, res) => {
         });
     }
 
-    // Prevent accepting overlapping sessions
     if (status === "accepted") {
         const conflict = db.prepare(`
             SELECT id FROM session_requests
@@ -453,7 +459,7 @@ app.patch("/api/session-requests/:id", (req, res) => {
 
         if (conflict) {
             return res.status(409).json({
-                error: "Double booking prevented."
+                error: "Double booking is prevented."
             });
         }
     }
@@ -467,14 +473,11 @@ app.patch("/api/session-requests/:id", (req, res) => {
     res.json({ id: request.id, status });
 });
 
-// Log out
 app.post("/api/logout", (req, res) => {
     req.session.destroy(() => {
         res.json({ message: "Logged out." });
     });
 });
-
-
 
 app.listen(3000, () => {
   console.log("StudySync running at http://localhost:3000");
