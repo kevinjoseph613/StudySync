@@ -164,9 +164,9 @@
             <h3>Tutor's Available Hours</h3>
 
             <div id="selectedTutorAvailability"></div>
-            <p>Each tutoring session lasts for one hour. Please select a time that allows the entire session to fit within the tutor's available hours. </p>
+            <p>Please select a time that allows the entire session to fit within the tutor's available hours. </p>
 
-            <form id="sessionRequestForm">
+           <form id="sessionRequestForm"> 
 
                 <label for="requestTutorName">Tutor Name</label>
                 <input
@@ -177,7 +177,14 @@
                     required
                     readonly
                 >
-
+                <label for="sessionDuration">Session Duration</label>
+                <input
+                    type="text"
+                    id="sessionDuration"
+                    name="duration"
+                    value="One hour"
+                    readonly
+                >
                 <label for="requestSubject">Subject</label>
                 <select id="requestSubject" name="subject" required>
                 <option value="">Select a subject</option>
@@ -205,6 +212,7 @@
                 ></textarea>
 
                 <button type="submit">Send Session Request</button>
+
 
             </form>
 

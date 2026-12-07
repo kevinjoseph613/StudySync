@@ -85,7 +85,6 @@ async function searchTutors() {
     }
 }
 
-
 /* Registration */
 
 const registrationForm = document.getElementById("registrationForm");
@@ -917,8 +916,10 @@ function updateAvailableTimes() {
 
 /* Logging out */
 
-async function logout() {
 
+/* Logging out */
+
+async function logout() {
     try {
         const response = await fetch("/api/logout", {
             method: "POST"
@@ -931,6 +932,25 @@ async function logout() {
 
         currentUserId = null;
 
+        document.getElementById("subjectSearch").value = "";
+        document.getElementById("tutorList").innerHTML = "";
+
+        sessionRequestForm.reset();
+        delete sessionRequestForm.dataset.tutorId;
+        document.getElementById("sessionRequestMessage").textContent = "";
+        document.getElementById("selectedTutorAvailability").innerHTML = "";
+        document.getElementById("requestTime").innerHTML =
+            '<option value="">Select a date first</option>';
+        selectedTutorSlots = [];
+
+        document.getElementById("mySessions").innerHTML = "";
+        document.getElementById("incomingRequests").innerHTML = "";
+        document.getElementById("tutorSessions").innerHTML = "";
+        document.getElementById("savedAvailability").innerHTML = "";
+
+        tutorProfileForm.reset();
+        availabilityForm.reset();
+        
         showScreen("welcomeScreen");
 
     } catch (error) {
